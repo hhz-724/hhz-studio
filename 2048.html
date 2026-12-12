@@ -1,1 +1,106 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>腕上 2048 · hhz studio</title><style>body{margin:0;background:#070a12;color:#eef2f8;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}.wrap{max-width:860px;margin:auto;padding:24px 18px 72px}a{color:#80ead2}.back{display:inline-block;margin:10px 0 32px}.hero{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:center}.icon{width:150px;border-radius:34px;box-shadow:0 16px 50px #43d7b433}.eyebrow{color:#80ead2;letter-spacing:3px;font-size:12px}.h1{font-size:clamp(34px,7vw,64px);line-height:1.1;margin:8px 0}.sub{color:#aab9c0}.board{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;background:#0d191f;padding:9px;border-radius:20px;max-width:430px;margin:35px 0 20px}.cell{aspect-ratio:1;border-radius:12px;background:#1c2a33;display:grid;place-items:center;color:#10252b;font-size:clamp(20px,7vw,42px);font-weight:800}.c2{background:#d7f7ec}.c4{background:#9aedd9}.c8{background:#59dcc3}.c16{background:#36c4af}.c32{background:#78cafa}.c64{background:#a8afff}.c128{background:#ffbd93}.c256{background:#ff9968}.c512{background:#ffad40}.c1024{background:#ffc956}.c2048{background:#ffe977}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{border:1px solid #ffffff17;background:#ffffff09;border-radius:18px;padding:20px}.card h2{font-size:19px;margin:0 0 8px}.muted{color:#aab9c0}.btn{display:inline-block;background:#80ead2;color:#10232a;padding:11px 18px;border-radius:11px;font-weight:800;text-decoration:none;margin:8px 8px 8px 0}.outline{background:#ffffff0d;color:#80ead2;border:1px solid #80ead255}.note{font-size:13px;color:#91a0a8}.hash{font:12px ui-monospace,monospace;word-break:break-all;color:#9aedd9}@media(max-width:600px){.hero{grid-template-columns:1fr;gap:8px}.icon{width:108px;border-radius:24px}.board{margin-top:24px}}</style></head><body><main class="wrap"><a class="back" href="index.html">← 返回 hhz studio</a><section class="hero"><img class="icon" src="assets/2048.png" alt="腕上2048图标"><div><div class="eyebrow">MI BAND 9 PRO · v1.0.0</div><h1 class="h1">腕上 2048</h1><p class="sub">经典合并规则，针对小屏手势重新做了动画和恢复逻辑。</p><a class="btn" href="assets/2048-band9pro-v1.0.0.rpk" download>下载 RPK</a><a class="btn outline" href="https://github.com/hhz-724/hhz-studio" target="_blank" rel="noopener">项目仓库</a></div></section><div class="board" aria-label="2048棋盘"><div class="cell c2">2</div><div class="cell c4">4</div><div class="cell c8">8</div><div class="cell c16">16</div><div class="cell c32">32</div><div class="cell c64">64</div><div class="cell c128">128</div><div class="cell c256">256</div><div class="cell c512">512</div><div class="cell c1024">1024</div><div class="cell c2048">2048</div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div><section class="grid"><article class="card"><h2>经典，但更适合手环</h2><p class="muted">四向滑动、每步最多合并一次，2/4 随机出现；合出 2048 后可以继续，没路时再结算。</p></article><article class="card"><h2>撤销是一个独立模式</h2><p class="muted">撤销默认关闭。开启后最近有效步可退回；无撤销与可撤销两档分别保存棋局、分数和最高纪录，不能混刷纪录。</p></article><article class="card"><h2>修正参考包的滑动问题</h2><p class="muted">每个旧方块按自己的起点和落点做 104ms ease-out 插值；落点才生成合并结果。动画中再次滑动只排队一条，息屏会终止旧计时器并保存已结算局面。</p></article><article class="card"><h2>腕上设置</h2><p class="muted">可选标准/精简动效、破纪录轻振。重开需要确认，返回不会误退出；数字变大后会自动缩小，保证四位数仍可读。</p></article></section><section class="card" style="margin-top:14px"><h2>安装与验证</h2><ol class="muted"><li>下载上方 RPK，用支持小米手环 9 Pro 的快应用安装工具导入。</li><li>首次启动后检查左右快速反向滑动、满盘可合并、滑动中息屏恢复。</li><li>在菜单中切换撤销档，确认两档棋局和最高纪录独立；打开撤销后退一步并重复手势，确认随机新块一致。</li></ol><p class="note">版本：1.0.0 · 目标设备：小米手环 9 Pro · 包大小：15,123 字节 · SHA-256（下载包）：</p><p class="hash">b73cdc9e1090599553ae042f4b884320db331a72a787dffad91b1563217ec07c</p><p class="note">已完成工具链构建、JSC 字节码和证书包校验；真机手势流畅度仍需在实体手环上确认。</p></section></main></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>腕上 2048 · hhz studio</title>
+<style>body{margin:0;background:#070a12;color:#eef2f8;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}*{box-sizing:border-box}
+.wrap{max-width:860px;margin:auto;padding:24px 18px 72px}a{color:#80ead2}
+.back{display:inline-block;margin:10px 0 32px}
+.hero{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:center}
+.icon{width:150px;border-radius:34px;box-shadow:0 16px 50px #43d7b433}
+.eyebrow{color:#80ead2;letter-spacing:3px;font-size:12px}
+.h1{font-size:clamp(34px,7vw,64px);line-height:1.1;margin:8px 0}
+.sub{color:#aab9c0}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;background:#0d191f;padding:9px;border-radius:20px;max-width:430px;margin:35px 0 20px}
+.cell{aspect-ratio:1;border-radius:12px;background:#1c2a33;display:grid;place-items:center;color:#10252b;font-size:clamp(16px,5vw,32px);font-weight:800}
+.c2{background:#d7f7ec}
+.c4{background:#9aedd9}
+.c8{background:#59dcc3}
+.c16{background:#36c4af}
+.c32{background:#78cafa}
+.c64{background:#a8afff}
+.c128{background:#ffbd93}
+.c256{background:#ff9968}
+.c512{background:#ffad40}
+.c1024{background:#ffc956}
+.c2048{background:#ffe977}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{border:1px solid #ffffff17;background:#ffffff09;border-radius:18px;padding:20px}
+.card h2{font-size:19px;margin:0 0 8px}
+.muted{color:#aab9c0}
+.btn{display:inline-block;background:#80ead2;color:#10232a;padding:11px 18px;border-radius:11px;font-weight:800;text-decoration:none;margin:8px 8px 8px 0}
+.outline{background:#ffffff0d;color:#80ead2;border:1px solid #80ead255}
+.note{font-size:13px;color:#91a0a8}
+.hash{font:12px ui-monospace,monospace;word-break:break-all;color:#9aedd9}@media(max-width:600px){.hero{grid-template-columns:1fr;gap:8px}
+.icon{width:108px;border-radius:24px}
+.board{margin-top:24px}}</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="index.html">← 返回 hhz studio</a>
+<section class="hero">
+<img class="icon" src="assets/2048.png" alt="腕上2048图标">
+<div>
+<div class="eyebrow">MI BAND 9 PRO · v1.0.0</div>
+<h1 class="h1">腕上 2048</h1>
+<p class="sub">在手腕上合出 2048。等车时滑几步，下次打开接着玩。</p>
+<a class="btn" href="assets/2048-band9pro-v1.0.0.rpk" download>下载 RPK</a>
+<a class="btn outline" href="https://github.com/hhz-724/hhz-studio" target="_blank" rel="noopener">网站仓库</a>
+</div>
+</section>
+<div class="board" aria-label="棋盘配色示意">
+<div class="cell c2">2</div>
+<div class="cell c4">4</div>
+<div class="cell c8">8</div>
+<div class="cell c16">16</div>
+<div class="cell c32">32</div>
+<div class="cell c64">64</div>
+<div class="cell c128">128</div>
+<div class="cell c256">256</div>
+<div class="cell c512">512</div>
+<div class="cell c1024">1024</div>
+<div class="cell c2048">2048</div>
+<div class="cell">
+</div>
+<div class="cell">
+</div>
+<div class="cell">
+</div>
+<div class="cell">
+</div>
+<div class="cell">
+</div>
+</div>
+<section class="grid">
+<article class="card">
+<h2>经典，但更适合手环</h2>
+<p class="muted">向上下左右滑动，相同数字相遇就会合并。每个方块每步只合并一次，合出 2048 后还能继续。</p>
+</article>
+<article class="card">
+<h2>两盘棋，两份纪录</h2>
+<p class="muted">默认关闭撤销。想试试另一种走法？在菜单开启撤销，进入另一盘可以退一步的棋局。关掉开关就能回到原来的棋局，两档最高分分开计算。</p>
+</article>
+<article class="card">
+<h2>跟着方块看落点</h2>
+<p class="muted">方块滑到一起后，合出的数字会轻轻弹一下。连滑时会记住下一次方向，重新打开时细框标出上次出现的新方块。</p>
+</article>
+<article class="card">
+<h2>腕上设置</h2>
+<p class="muted">偏好直接看到结果？在菜单切换到精简动效。也可以开启破纪录轻振。重开前会请你确认，不会清空另一盘进度。</p>
+</article>
+</section>
+<section class="card" style="margin-top:14px">
+<h2>安装方法</h2>
+<ol class="muted">
+<li>下载上方 RPK，用支持小米手环 9 Pro 的快应用安装工具导入。</li>
+<li>选择已连接的小米手环 9 Pro，等待安装完成。</li>
+<li>在手环应用列表打开「腕上2048」，直接滑动棋盘开始。</li>
+</ol>
+<p class="note">版本：1.0.0 · 目标设备：小米手环 9 Pro · 包大小：15,123 字节 · SHA-256（下载包）：</p>
+<p class="hash">b73cdc9e1090599553ae042f4b884320db331a72a787dffad91b1563217ec07c</p>
+<p class="note">此版本供试装，尚未完成小米手环 9 Pro 真机验证。</p>
+</section>
+</main>
+</body>
+</html>
